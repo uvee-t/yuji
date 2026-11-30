@@ -1,0 +1,14 @@
+# Yuji v0.8.7 — Continuous shopping and minimal prompts
+
+## What changed
+- Persist the validated shopping plan and the original goal before requesting delivery location. A location answer is a workflow input, not a new shopping goal. `resume_shopping` continues the preserved plan. In-session failed locality attempts can be reused on resume; exact locality replies are not added to the task journal.
+- Reuse the browser's verified delivery area before attempting device geolocation. Keep explicit delivery preferences over GPS. Retry search up to three times; do not reopen the location selector merely because search failed. One read-only reload can recover a transient location verification failure. Stop safely when location cannot be verified; do not switch a store with an existing cart.
+- Location selection may use up to three search attempts without asking repeatedly; genuine ambiguity can still require a choice. A matching saved address is selected automatically if unique; multiple unresolved addresses require a question. GPS never substitutes for a missing flat/floor.
+- Groq generates the acknowledgement with a 1.5-second request timeout. A brief fixed fallback is used only if the model does not return usable speech. Spoken progress is emitted before product lookup. Actual first-audio latency also includes transcription and browser synthesis.
+- An order proceeds to checkout; an explicit add-to-cart-only request does not. Phone and OTP are requested only when necessary. After login choose a uniquely matching saved address; verify final contents, address and total; one explicit spoken approval authorizes payment preparation. Revalidate after approval. Never collect UPI PIN or claim payment success from a link.
+- Silence during a pending reply no longer counts as explicit cancellation. Use “continue my order” to resume unfinished product planning; if the cart is already prepared, say “checkout”. An uncertain cart change requires reconciliation, never a blind repeat.
+
+## Test
+Stop the previous Compose project (without deleting its volume), copy `.env` from v0.8.6, and start this release using the same Compose project name. Open http://localhost:8008. Use voice, not the legacy CLI. Start with `YUJI_ENABLE_PAYMENT=false`; enable it only for intended live payment preparation. If device location is unwanted, set `YUJI_DEVICE_LOCATION=false` to use the spoken locality fallback. Keep the same Compose project name on every command.
+
+77 automated tests passed (70 prior + 7 new). Python compilation, JavaScript syntax and shell syntax checks passed. No live Blinkit, Docker, Groq, microphone or payment test was performed in this release. Browser selector failures remain possible; use sanitized `YUJI_FAILURE` logs. Existing unsupported new-address creation, cart removal and external UPI authorization limits remain unchanged.

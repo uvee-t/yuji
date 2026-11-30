@@ -1,0 +1,20 @@
+services:
+  yuji:
+    build: .
+    command: ["uvicorn", "server:app", "--host", "0.0.0.0", "--port", "8008", "--no-access-log", "--ws-max-size", "1200000"]
+    env_file: .env
+    ports:
+      - '127.0.0.1:6080:6080'
+      - '127.0.0.1:8008:8008'
+    stdin_open: true
+    tty: true
+    init: true
+    shm_size: 1gb
+    volumes:
+      - yuji_profile:/profile
+    environment:
+      HEADLESS: 'false'
+      YUJI_DEVICE_LOCATION: 'false'
+      YUJI_PROFILE_DIR: /profile
+volumes:
+  yuji_profile:

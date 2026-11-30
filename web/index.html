@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#101e20">
+  <title>Yuji — Everyday independence</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<a class="skip" href="#voice">Skip to voice controls</a>
+<main>
+  <header class="masthead"><div class="brand" aria-label="Yuji"><span aria-hidden="true" class="brand-mark">y<span>.</span></span><h1>yuji<span>.</span></h1></div><p class="version">VOICE ASSISTANT <span>0.10</span></p></header>
+  <div class="intro"><p class="eyebrow">YOUR EVERYDAY COMPANION</p><h2>Just say what<br class="wide-break"> you need.</h2><p>Groceries, train information and rides. One conversation at a time.</p></div>
+  <section id="voice" class="voice-panel" aria-labelledby="voice-heading" tabindex="-1">
+    <div class="panel-top"><h2 id="voice-heading">Voice session</h2><p id="mic-state" class="privacy">Microphone off</p></div>
+    <p id="state" role="status" aria-live="polite" aria-atomic="true" data-state="idle">Ready to connect</p>
+    <div class="mic-wrap"><button id="start" class="mic"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg><span id="start-label">Start Yuji</span></button></div>
+    <p class="guidance" id="guidance">Start once, then speak naturally. No typing needed.</p>
+    <div class="actions"><button id="talk" disabled>Speak</button><button id="pause" disabled>Pause task</button><button id="repeat" disabled>Repeat prompt</button><button id="stop" class="danger" disabled>Cancel task</button></div>
+    <button id="end" class="end" disabled>End voice session</button>
+    <div class="settings"><button id="auto" aria-pressed="true">Automatic listening: on</button><button id="haptic" aria-pressed="false">Vibration: off</button><button id="contrast" aria-pressed="false">High contrast: off</button></div>
+  </section>
+  <section id="handoff" class="handoff" aria-labelledby="handoff-title" hidden><p class="eyebrow">ACTION READY</p><h2 id="handoff-title">Continue securely</h2><p>Review the details in the external service before confirming.</p><a id="link" rel="noreferrer noopener" target="_blank">Open service</a></section>
+  <section class="transcript" aria-labelledby="conversation-title"><div class="panel-top"><h2 id="conversation-title">Conversation</h2><button id="clear-log" class="quiet">Clear transcript</button></div><p id="conversation-help" class="small">Private authentication digits are not displayed here. Responses are spoken by Yuji.</p><div id="log" role="log" aria-label="Conversation transcript" aria-live="off" tabindex="0" aria-describedby="conversation-help"></div></section>
+  <details class="help"><summary>Voice commands and privacy</summary><p>Say “pause” to keep a task for later, “continue my order” to resume shopping, or “stop” to cancel. During an ordinary question you can ask for another service. During a browser action, pause first.</p><p>Say “speak in English”, “Hindi mein baat karo”, or “Hinglish mein baat karo” to change language. Your microphone stays on until you end the session. Device GPS is disabled. Normal speech uses Sarvam and Groq; authentication digits are recognized locally in English. Never speak a UPI PIN. External links may require a tap or keyboard activation.</p></details>
+  <footer><span>Built for independence.</span><span>Yuji · v0.10</span></footer>
+</main>
+<script src="/static/app.js" defer></script>
+</body></html>
