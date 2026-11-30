@@ -438,14 +438,3 @@ YUJI_ALLOWED_ORIGINS=https://yuji.example.com
 Replace the example with your actual trusted origin. Do not forward noVNC publicly. A phone's `localhost` refers to the phone itself, not the computer running Docker.
 
 Before public production deployment, implement authenticated user sessions, independent per-user browser and database storage, authorization for all voice and synthesis endpoints, rate limiting and quotas, secure secret management, restricted container privileges, dependency locking and vulnerability scanning, observability, retention controls, encrypted backups and recovery procedures. Validate browser automation against live providers and complete accessibility and security testing. Scaling the current shared-profile process by adding Uvicorn workers is not safe session isolation.
-
-## Known limitations
-
-- One active voice session and one pending workflow per service; arbitrary parallel task execution is not supported.
-- Blinkit automation depends on the live website's controls, store availability and existing account state. New full-address creation, CAPTCHA handling and some unexpected interfaces may require assisted intervention.
-- Uber booking and payment take place in Uber. Railway enquiries are read-only; seat booking and direct PNR lookup are not implemented.
-- UPI handoff requires user authorization in a trusted application; a visible merchant status is not independent proof of settlement.
-- Some uncommon provider messages remain in English. Private digit recognition requires English digits. Advanced foreground speaker isolation is not implemented.
-- Streaming recognition is per utterance; speech synthesis streams completed response text rather than directly consuming LLM tokens.
-- Responsive controls and accessibility-oriented features do not establish formal accessibility conformance. Validate with real assistive technologies and users.
-- External APIs, provider subscriptions, quotas and website behavior can affect service availability.
